@@ -1,22 +1,12 @@
 name: WearSpeakerSample
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'WearSpeakerSample/**'
-  pull_request:
-    paths:
-      - 'WearSpeakerSample/**'
-
+on: push
 env:
   SAMPLE_PATH: WearSpeakerSample
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 30
 
     steps:
@@ -58,7 +48,7 @@ jobs:
           path: ${{ env.SAMPLE_PATH }}/wear/build/reports
 
   apk:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout
@@ -89,4 +79,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: App
-          path: ${{ env.SAMPLE_PATH }}/wear/build/outputs/apk/release/wear-release.apk
+          path: ${{ env.SAMPLE_PATH 
+            }}/wear/build/outputs/apk/release/wear-release.apk

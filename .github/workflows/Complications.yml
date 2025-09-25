@@ -1,22 +1,12 @@
 name: Complications
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'Complications/**'
-  pull_request:
-    paths:
-      - 'Complications/**'
-
+on: push
 env:
   SAMPLE_PATH: Complications
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 30
 
     steps:

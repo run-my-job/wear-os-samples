@@ -1,22 +1,12 @@
 name: ComposeStarter
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'ComposeStarter/**'
-  pull_request:
-    paths:
-      - 'ComposeStarter/**'
-
+on: push
 env:
   SAMPLE_PATH: ComposeStarter
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 30
 
     steps:
@@ -60,7 +50,7 @@ jobs:
             ${{ env.SAMPLE_PATH }}/app/build/reports
 
   apk:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout
@@ -91,4 +81,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: App
-          path: ${{ env.SAMPLE_PATH }}/app/build/outputs/apk/release/app-release.apk
+          path: ${{ env.SAMPLE_PATH 
+            }}/app/build/outputs/apk/release/app-release.apk

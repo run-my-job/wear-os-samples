@@ -1,22 +1,12 @@
 name: DataLayer
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'DataLayer/**'
-  pull_request:
-    paths:
-      - 'DataLayer/**'
-
+on: push
 env:
   SAMPLE_PATH: DataLayer
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     timeout-minutes: 30
 
     steps:
@@ -61,7 +51,7 @@ jobs:
             ${{ env.SAMPLE_PATH }}/Application/build/reports
 
   apk:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Checkout
@@ -92,4 +82,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: App
-          path: ${{ env.SAMPLE_PATH }}/Wearable/build/outputs/apk/release/Wearable-release.apk
+          path: ${{ env.SAMPLE_PATH 
+            }}/Wearable/build/outputs/apk/release/Wearable-release.apk
